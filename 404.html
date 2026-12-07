@@ -2,25 +2,22 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>跳转中…</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>城池战争</title>
 <style>
-html,body{margin:0;height:100%;display:flex;align-items:center;justify-content:center;background:#0f1115;color:#e8e8ed;font-family:-apple-system,"PingFang SC",sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#0f1115}
+#frame{border:0;width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
-<p>正在进入 城池战争…</p>
 <script>
-// 保留完整路径和参数跳转，例如 /static/map/game.html?room=1234 会跳到 HF 对应页面
-var target = "https://zz632-city-war.hf.space" + location.pathname + location.search + location.hash;
-// 根路径交给 index.html 处理，避免循环
-if (location.pathname === "/" || location.pathname === "") {
-    location.replace("https://zz632-city-war.hf.space/" + location.search);
-} else {
-    document.title = "页面不存在";
-    document.body.innerHTML = "<p>页面不存在，正在返回游戏主页… <a style='color:#6cb2ff' href='" + target + "'>点此直达</a></p>";
-    setTimeout(function(){ location.replace(target); }, 1500);
-}
+// GitHub Pages 404 兜底：深层路径（如 /static/map/game.html?room=xx）原样交给 HF，地址栏保持伪装域名
+var f = document.createElement('iframe');
+f.id = 'frame';
+f.src = 'https://zz632-city-war.hf.space' + location.pathname + location.search + location.hash;
+f.allow = 'fullscreen; autoplay; clipboard-read; clipboard-write';
+f.style.cssText = 'border:0;width:100%;height:100%;display:block';
+document.body.appendChild(f);
 </script>
 </body>
 </html>
