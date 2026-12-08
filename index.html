@@ -18,10 +18,26 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0f1115}
 </style>
 </head>
 <body>
-<iframe id="frame" src="https://zz632-city-war.hf.space/" allow="fullscreen; autoplay; clipboard-read; clipboard-write"></iframe>
 <script>
+// 城池战争伪装壳页：iframe 按当前 URL 路径原样加载 HF（首页与 404 兜底共用同一逻辑）
+var f = document.createElement('iframe');
+f.id = 'frame';
+f.src = 'https://zz632-city-war.hf.space' + location.pathname + location.search + location.hash;
+f.allow = 'fullscreen; autoplay; clipboard-read; clipboard-write';
+f.style.cssText = 'border:0;width:100%;height:100%;display:block';
+document.body.appendChild(f);
+
+// 游戏页（HF 源）导航时同步壳页 URL：刷新/分享深层链接都能原样回到当前页面
+window.addEventListener('message', function (ev) {
+    if (ev.origin !== 'https://zz632-city-war.hf.space') return;
+    var d = ev.data;
+    if (d && d.type === 'cw_nav' && typeof d.path === 'string' && d.path.charAt(0) === '/') {
+        try { history.replaceState(null, '', d.path); } catch (e) {}
+    }
+});
+
 if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
 }
 </script>
 </body>
